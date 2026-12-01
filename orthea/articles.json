@@ -1,0 +1,182 @@
+{
+  "maj": "2026-12-01T16:00:00+01:00",
+  "articles": [
+    {
+      "id": "2026-12-livret-a-fevrier",
+      "date": "2026-12-01",
+      "rubrique": "epargne",
+      "une": true,
+      "flash": false,
+      "titre": "Livret A : le taux devrait remonter vers 2,5 % au 1er février",
+      "chapo": "La formule officielle pointe vers une hausse, après six mois à 1,7 %. La décision finale sera connue mi-janvier.",
+      "corps": [
+        "Le taux du Livret A est revu deux fois par an, le 1er février et le 1er août. Il suit une formule fixée par un arrêté de 2021 : la moyenne, sur six mois, de l’inflation hors tabac et de l’€STR, le taux auquel les banques se prêtent de l’argent au jour le jour. Le résultat est arrondi au dixième, sans pouvoir descendre sous 0,5 %.",
+        "Pour février 2027, on regarde la période de juillet à décembre 2026. Sur les cinq mois déjà connus, l’inflation hors tabac tourne autour de 2,8 % en moyenne et l’€STR autour de 2,3 %. La formule donne donc environ 2,5 %, peut-être un peu plus selon le chiffre de décembre.",
+        "Rien n’est encore décidé. Mi-janvier, la Banque de France calcule le taux et le propose au ministre de l’Économie, qui le fixe. Il peut s’écarter de la formule : en janvier 2026, le taux retenu était de 1,5 % alors que la formule donnait 1,4 %.",
+        "Le LDDS suit le même taux que le Livret A. Le LEP, réservé aux revenus modestes, doit rester au moins 0,5 point au-dessus : il passerait de 2,5 % à 3 % ou plus."
+      ],
+      "chiffres": [
+        {
+          "label": "Taux actuel (depuis le 1er août 2026)",
+          "valeur": "1,7 %"
+        },
+        {
+          "label": "Taux donné par la formule",
+          "valeur": "≈ 2,5 %"
+        },
+        {
+          "label": "LEP aujourd’hui",
+          "valeur": "2,5 %"
+        },
+        {
+          "label": "Annonce",
+          "valeur": "mi-janvier"
+        },
+        {
+          "label": "Nouveau taux",
+          "valeur": "1er février"
+        }
+      ],
+      "sources": [
+        "Banque de France",
+        "Insee",
+        "BCE (€STR)",
+        "Arrêté du 27 janvier 2021"
+      ],
+      "impact": [
+        {
+          "cible": "livret_a",
+          "couleur": "vert",
+          "texte": "Environ {delta} de plus par an pour {enveloppes} ({solde}).",
+          "tauxAvant": 1.7,
+          "tauxApres": 2.5
+        },
+        {
+          "cible": "ldds",
+          "couleur": "vert",
+          "texte": "Environ {delta} de plus par an pour {enveloppes} ({solde}).",
+          "tauxAvant": 1.7,
+          "tauxApres": 2.5
+        },
+        {
+          "cible": "lep",
+          "couleur": "vert",
+          "texte": "Environ {delta} de plus par an pour {enveloppes} ({solde}).",
+          "tauxAvant": 2.5,
+          "tauxApres": 3.0
+        }
+      ]
+    },
+    {
+      "id": "2026-12-bce-decembre",
+      "date": "2026-12-01",
+      "rubrique": "banques",
+      "une": false,
+      "flash": false,
+      "titre": "BCE : les taux restent à 2,50 %, mais une hausse se discute",
+      "chapo": "Après deux hausses en 2026, la Banque centrale européenne a fait une pause fin octobre. Prochain rendez-vous à la mi-décembre.",
+      "corps": [
+        "Le 29 octobre, la BCE a laissé son taux de dépôt à 2,50 %. C’est le taux qui sert de repère au crédit et à l’épargne dans toute la zone euro. Elle l’avait relevé deux fois cette année, en juin puis en septembre, de 0,25 point à chaque fois.",
+        "Pourquoi ces hausses ? L’inflation est repartie en 2026. En France, elle a atteint 3,4 % sur un an en octobre, puis 2,9 % en novembre selon la première estimation de l’Insee.",
+        "Le compte rendu de la réunion d’octobre, publié fin novembre, montre qu’une partie des membres était déjà prête à monter les taux. La décision de décembre sera donc suivie de près.",
+        "Autre nouvelle : Christine Lagarde quittera la présidence de la BCE le 7 février 2027, avant la fin de son mandat. Le choix de son successeur est en cours."
+      ],
+      "chiffres": [
+        {
+          "label": "Taux de dépôt",
+          "valeur": "2,50 %"
+        },
+        {
+          "label": "Hausses en 2026",
+          "valeur": "2 (juin, septembre)"
+        },
+        {
+          "label": "Inflation en France, novembre",
+          "valeur": "2,9 %"
+        },
+        {
+          "label": "Prochaine réunion",
+          "valeur": "mi-décembre"
+        }
+      ],
+      "sources": [
+        "BCE",
+        "Insee"
+      ],
+      "impact": [
+        {
+          "cible": "credit_fixe",
+          "couleur": "gris",
+          "texte": "Ton crédit est à taux fixe : ta mensualité ne change pas."
+        },
+        {
+          "cible": "credit_variable",
+          "couleur": "orange",
+          "texte": "Ton crédit est à taux variable : une hausse peut augmenter ta mensualité."
+        },
+        {
+          "cible": "livret_a",
+          "couleur": "vert",
+          "texte": "Des taux plus hauts tirent aussi le taux de ton Livret A vers le haut."
+        }
+      ]
+    },
+    {
+      "id": "2026-12-bourses-novembre",
+      "date": "2026-12-01",
+      "rubrique": "bourse",
+      "une": false,
+      "flash": false,
+      "titre": "Novembre en bourse : Paris monte, Wall Street recule",
+      "chapo": "Le CAC 40 gagne 2,3 % sur le mois. Les bourses américaines baissent pour le troisième mois de suite, freinées par la tech.",
+      "corps": [
+        "Entre le 30 octobre et le 30 novembre, le CAC 40 a gagné 2,3 % et fini à 8 150 points. Sur l’ensemble de 2026, il est revenu à peu près à son niveau de janvier.",
+        "Ailleurs en Europe, le mois est plus terne. L’Euro Stoxx 50, qui regroupe 50 grandes entreprises de la zone euro, recule de 0,6 %. La bourse allemande (DAX) perd 1,7 %.",
+        "Aux États-Unis, le S&P 500 perd 3,1 % et le Nasdaq, riche en valeurs technologiques, 3,8 %. Les fabricants de puces électroniques chutent d’environ 12 % : les investisseurs doutent que les énormes dépenses dans l’intelligence artificielle soient rentables.",
+        "Deux autres sujets ont pesé : la crainte de nouvelles hausses de taux, et la dette française. Fin novembre, l’agence S&P a gardé la note A+ de la France, mais avec une perspective négative.",
+        "Un mois de bourse ne dit rien de la tendance sur plusieurs années."
+      ],
+      "chiffres": [
+        {
+          "label": "CAC 40",
+          "valeur": "+2,3 %"
+        },
+        {
+          "label": "Euro Stoxx 50",
+          "valeur": "−0,6 %"
+        },
+        {
+          "label": "S&P 500",
+          "valeur": "−3,1 %"
+        },
+        {
+          "label": "Nasdaq",
+          "valeur": "−3,8 %"
+        }
+      ],
+      "sources": [
+        "Euronext",
+        "STOXX",
+        "S&P Dow Jones Indices",
+        "Nasdaq"
+      ],
+      "impact": [
+        {
+          "cible": "pea",
+          "couleur": "orange",
+          "texte": "Les supports en bourse de {enveloppes} ont pu monter ou baisser ce mois-ci."
+        },
+        {
+          "cible": "assurance_vie",
+          "couleur": "orange",
+          "texte": "Les supports en bourse de {enveloppes} ont pu monter ou baisser ce mois-ci."
+        },
+        {
+          "cible": "cto",
+          "couleur": "orange",
+          "texte": "Les supports en bourse de {enveloppes} ont pu monter ou baisser ce mois-ci."
+        }
+      ]
+    }
+  ]
+}
