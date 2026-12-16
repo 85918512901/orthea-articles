@@ -6,8 +6,8 @@ Articles d’information rédigés par Nuvia Capital. Ce n’est pas un conseil 
 ## Titres de l’AMF (automatique)
 
 Chaque nuit vers 3 h (heure de Paris), `.github/workflows/amf.yml` lance `scripts/amf.py` :
-il lit les flux RSS « Actualité » et « Alertes et mises en garde » de l’AMF, garde les 5 titres
-les plus récents (rubrique `amf`) et republie `orthea/articles.json` s’ils ont changé.
+il lit les flux RSS « Actualité » et « Alertes et mises en garde » de l’AMF, garde 5 titres
+(toujours les 2 dernières alertes, puis les actualités les plus récentes) (rubrique `amf`) et republie `orthea/articles.json` s’ils ont changé.
 Les articles rédigés à la main (les autres rubriques) ne sont jamais touchés.
 
 Conditions de l’accord de l’AMF (16/12/2026, réf. E2615616) : titres repris sans modification,

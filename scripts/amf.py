@@ -24,7 +24,10 @@ FEEDS = {
     "Actualité": "https://www.amf-france.org/fr/flux-rss/display/30",
     "Alertes et mises en garde": "https://www.amf-france.org/fr/flux-rss/display/28",
 }
+# 5 titres en tout : les 2 dernières alertes (les plus utiles aux épargnants) sont toujours gardées,
+# le reste est pris parmi les actualités les plus récentes.
 KEEP = 5
+ALERTS = 2
 CREDIT = "©Autorité des marchés financiers – droits réservés"
 FILE = pathlib.Path(__file__).resolve().parent.parent / "orthea" / "articles.json"
 PARIS = timezone(timedelta(hours=1))
@@ -62,18 +65,26 @@ def items(xml_bytes):
 
 
 def main():
-    found = {}
+    by_feed = {}
     for name, url in FEEDS.items():
         try:
-            for i in items(fetch(url)):
-                found.setdefault(i["link"], i)
+            by_feed[name] = sorted(items(fetch(url)), key=lambda i: i["date"], reverse=True)
         except Exception as e:  # un flux injoignable ne casse pas l'autre
             print(f"Flux « {name} » illisible : {e}", file=sys.stderr)
-    if not found:
+            by_feed[name] = []
+    if not any(by_feed.values()):
         print("Aucun titre AMF lu : le fichier ne change pas.")
         return
 
-    latest = sorted(found.values(), key=lambda i: i["date"], reverse=True)[:KEEP]
+    # Les 2 dernières alertes d'abord, puis les actualités les plus récentes jusqu'à 5 (sans doublon).
+    chosen = {}
+    for i in by_feed["Alertes et mises en garde"][:ALERTS]:
+        chosen.setdefault(i["link"], i)
+    for i in sorted(by_feed["Actualité"] + by_feed["Alertes et mises en garde"], key=lambda i: i["date"], reverse=True):
+        if len(chosen) >= KEEP:
+            break
+        chosen.setdefault(i["link"], i)
+    latest = sorted(chosen.values(), key=lambda i: i["date"], reverse=True)
     amf = [{
         "id": "amf-" + hashlib.sha1(i["link"].encode()).hexdigest()[:12],
         "date": i["date"].astimezone(PARIS).strftime("%Y-%m-%d"),
